@@ -7,7 +7,7 @@ The final product is a box that attaches to the handlebars of your bike with a s
 
 [[https://github.com/marti693/Bike_Companion/blob/main/example_images/example_image_1.png]]
 
-The full design consists of a Raspberry Pi zero, which runs a python script on startup, an Adafruit Powerboost 500, a 4800mah LIPO battery, HiLetgo ILI9341 2.8" SPI TFT LCD Display, and a hall effect sensor.
+The full design consists of a Raspberry Pi zero, which runs a python script on startup, an Adafruit Powerboost 500, a 4800mah LIPO battery, HiLetgo ILI9341 2.8" SPI TFT LCD Display, and a hall effect sensor. The LIPO battery and Powerboost 500 power the raspberry pi, which is connected to the TFT display. The hall effect sensor is attached on the fork of the front wheel on your bike, and it reads the magnetic field of a magnet attached to the spokes of the front wheel. Watch this video to see what the final product looked like on the bike: https://drive.google.com/file/d/1VmsGMd6pqK_ocevbRaUjgUpMdF6Lu_CX/view?usp=sharing
 
 The python script running handles all of the logic to show the correct animations, as well as calculating speed. The script uses a threading library to utilize efficient context switching between reading values from the hall effect sensor, and handling the image processing. CPU time is really precious with this project, so a rising edge detector from the GPIO library was used to keep the data collection as low impact as possible.
 
