@@ -2,6 +2,9 @@ Welcome to the Bike_Companion wiki!
 
 This is a log of some of the workings of the project, and how I made it.<br />
 The idea behind this project is to turn a bike computer into an interactive pet, which will accompany you on bike rides. <br />
+The final product is a box that attaches to the handlebars of your bike with a screen displaying the virtual pet. The following image is an example of what the pet looks like. On the top is current speed + other statistic (can switch between max speed, avg speed, total miles). On the right and bottom left are the food and water. and in the middle left is the pet himself who walks/runs on the wheel at different speeds according to how fast the bike is going.
+
+![](![](https://github.com/marti693/Bike_Companion/blob/main/example_images/example_image_1.png))
 
 The full design consists of a Raspberry Pi zero, which runs a python script on startup, an Adafruit Powerboost 500, a 4800mah LIPO battery, HiLetgo ILI9341 2.8" SPI TFT LCD Display, and a hall effect sensor.
 
