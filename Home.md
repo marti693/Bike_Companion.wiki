@@ -22,5 +22,8 @@ This github library was used as a template for the touch screen implementation: 
 
 A case was created to house all of the components and mount it to your bike. The case contains: A hole for a switch, a hole for the hall effect sensor wires, a hole for the power chip to plug in, holes for zip ties to hold the case to the handlebars, and a clip-in top to hold the screen in place. The case was designed to go on a forward facing part in the neck of the handlebar, which some bikes do not have. The following photos show a top view, and bottom view of the case.
 
+[[https://github.com/marti693/Bike_Companion/blob/main/example_images/case_top_view.png]]
+[[https://github.com/marti693/Bike_Companion/blob/main/example_images/case_bottom_view.png]]
+
 ## Considerations and Possible Improvements
 One consideration that had to be made was power efficiency vs reliability. For this project, I built it with only one switch. If I used the switch to disable the power chip, the pi would have a cold startup and cold shutdown every time, which actually caused some corruption to the SD card. To avoid corrupting the SD card, I used the switch to do a power on/shut down routine on the pi, which is a much more defensive way to handle power, even if it is slightly less power efficient. This means nothing ever disabled the power chip. In the end the power chip failed, so a revised system would use a button for safe shutdown, and a power switch to disable the power chip for optimal reliability and power consumption. 
