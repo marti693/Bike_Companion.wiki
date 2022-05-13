@@ -18,5 +18,9 @@ The program is set to run at 15 frames per second, which the raspberry pi zero d
 
 This github library was used as a template for the touch screen implementation: https://github.com/BehindTheSciences/ili9341_SPI_TouchScreen_LCD_Raspberry-Pi. The touch screen was able to be used to change which statistic you were displaying in the top right, as well as fill the food and the water. If implementing this project yourself, you need to have an include file from that project, and the include file might need to be edited to resolve syntax errors.
 
+## Construction of a Case
+
+A case was created to house all of the components and mount it to your bike. The case contains: A hole for a switch, a hole for the hall effect sensor wires, a hole for the power chip to plug in, holes for zip ties to hold the case to the handlebars, and a clip-in top to hold the screen in place. The case was designed to go on a forward facing part in the neck of the handlebar, which some bikes do not have. The following photos show a top view, and bottom view of the case.
+
 ## Considerations and Possible Improvements
 One consideration that had to be made was power efficiency vs reliability. For this project, I built it with only one switch. If I used the switch to disable the power chip, the pi would have a cold startup and cold shutdown every time, which actually caused some corruption to the SD card. To avoid corrupting the SD card, I used the switch to do a power on/shut down routine on the pi, which is a much more defensive way to handle power, even if it is slightly less power efficient. This means nothing ever disabled the power chip. In the end the power chip failed, so a revised system would use a button for safe shutdown, and a power switch to disable the power chip for optimal reliability and power consumption. 
