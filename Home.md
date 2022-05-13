@@ -1,4 +1,4 @@
-Welcome to the Bike_Companion wiki!
+#Bike Companion
 
 This is a log of some of the workings of the project, and how I made it.<br />
 The idea behind this project is to turn a bike computer into an interactive pet, which will accompany you on bike rides. <br />
@@ -7,12 +7,18 @@ The final product is a box that attaches to the handlebars of your bike with a s
 
 [[https://github.com/marti693/Bike_Companion/blob/main/example_images/example_image_1.png]]
 
+##Components of the Project
+
 The full design consists of a Raspberry Pi zero, which runs a python script on startup, an Adafruit Powerboost 500, a 4800mah LIPO battery, HiLetgo ILI9341 2.8" SPI TFT LCD Display, and a hall effect sensor. The LIPO battery and Powerboost 500 power the raspberry pi, which is connected to the TFT display. The hall effect sensor is attached on the fork of the front wheel on your bike, and it reads the magnetic field of a magnet attached to the spokes of the front wheel. A 3d printed part was used to house all of the components, and to mount on the bike. Watch this video to see what the final product looked like on the bike: https://drive.google.com/file/d/1VmsGMd6pqK_ocevbRaUjgUpMdF6Lu_CX/view?usp=sharing
+
+##Makeup of the Python Script
 
 The python script running handles all of the logic to show the correct animations, as well as calculating speed. The script uses a threading library to utilize efficient context switching between reading values from the hall effect sensor, and handling the image processing. CPU time is really precious with this project, so a rising edge detector from the GPIO library was used to keep the data collection as low impact as possible.
 
 The program is set to run at 15 frames per second, which the raspberry pi zero does not achieve. This library: https://github.com/juj/fbcp-ili9341 is used to display new images through the tft display as quickly as possible, but it is still not quite quick enough. The program was written in a way to still run just fine even when the processor is very busy, so it only effects the visuals of the project slightly.
 
 This github library was used as a template for the touch screen implementation: https://github.com/BehindTheSciences/ili9341_SPI_TouchScreen_LCD_Raspberry-Pi. The touch screen was able to be used to change which statistic you were displaying in the top right, as well as fill the food and the water. If implementing this project yourself, you need to have an include file from that project, and the include file might need to be edited to resolve syntax errors.
+
+##Considerations and Possible Improvements
 
 One consideration that had to be made was power efficiency vs reliability. For this project, I built it with only one switch. If I used the switch to disable the power chip, the pi would have a cold startup and cold shutdown every time, which actually caused some corruption to the SD card. To avoid corrupting the SD card, I used the switch to do a power on/shut down routine on the pi, which is a much more defensive way to handle power, even if it is slightly less power efficient. This means nothing ever disabled the power chip. In the end the power chip failed, so a revised system would use a button for safe shutdown, and a power switch to disable the power chip for optimal reliability and power consumption. 
